@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thathsarani_Nawodya | Software Engineering Student</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom CSS */
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-image: url('https://myportfolio-317ce.firebaseapp.com/images/home.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .project-card:hover .project-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .skill-bar {
+            transition: width 1.5s ease-in-out;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #3b82f6;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-sm z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="#" class="text-xl font-bold gradient-text">TN</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-blue-500">Home</a>
+                    <a href="#about" class="nav-link text-gray-700 hover:text-blue-500">About</a>
+                    <a href="#skills" class="nav-link text-gray-700 hover:text-blue-500">Skills</a>
+                    <a href="#projects" class="nav-link text-gray-700 hover:text-blue-500">Projects</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-blue-500">Contact</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="menu-toggle" class="text-gray-700 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-500 hover:bg-gray-100">Home</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-500 hover:bg-gray-100">About</a>
+                <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-500 hover:bg-gray-100">Skills</a>
+                <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-500 hover:bg-gray-100">Projects</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-500 hover:bg-gray-100">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-16 bg-transparent">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
+                        <span class="text-white">Hi, I'm </span><span class="gradient-text">Thathsarani Nawodya</span>
+                      </h1>
+                      
+                    <h2 class="text-2xl md:text-3xl text-gray-600 mb-6"><span class="text-white">Software Engineering </span></h2>
+                    <p class="text-lg text-gray-600 mb-8 max-w-lg"><span class="text-white">
+                        Passionate about building innovative solutions and transforming ideas into reality through code.
+                    </span></p>
+                    <div class="flex space-x-4">
+                        <a href="#projects" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition duration-300">View My Work</a>
+                        <a href="#contact" class="border border-blue-600 text-blue-600 hover:bg-blue-50 px-6 py-3 rounded-lg font-medium transition duration-300">Contact Me</a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full opacity-20 blur-xl"></div>
+                        <div class="relative overflow-hidden rounded-full border-4 border-white shadow-xl floating">
+                            <img src="./images/image1.jpg" alt="Portrait of John Doe, a software engineering student with short brown hair wearing a casual shirt and smiling" class="w-full h-full object-cover" onerror="this.parentElement.style.background='linear-gradient(to right, #3b82f6, #8b5cf6)'; this.remove()">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white bg-opacity-90">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12"><span class="gradient-text">About Me</span></h2>
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/3 mb-8 md:mb-0 flex justify-center">
+                    <div class="w-64 h-64 rounded-full opacity-60  overflow-hidden shadow-lg">
+                        <img src="./images/image.jpg" alt="Thathsarani Nawodya working on a laptop in a modern coffee shop" class="w-full h-full object-cover" onerror="this.parentElement.style.background='#f3f4f6'; this.remove()">
+                    </div>
+                </div>
+                <div class="md:w-2/3 md:pl-12">
+                    <h3 class="text-2xl font-semibold mb-4">Who I Am</h3>
+                    <p class="text-gray-600 mb-6">I'm currently pursuing my Bachelor's degree in Software Engineering at General Sir John Kotelawala Defence University, with an expected graduation in 2026. My interest in solving real-world problems through technology inspired me to enter this field, and I'm constantly expanding my skills across modern software engineering tools and practices.
+
+As a full-stack developer, I enjoy working on both frontend and backend development—designing intuitive user interfaces and building efficient, scalable systems. I'm particularly passionate about artificial intelligence, cloud computing, and mobile health technologies, and have worked on projects involving image processing, chatbots, and web systems.</p>
+
+<p class="text-gray-600 mb-6">When I'm not coding, you can find me participating in poster research presentations, contributing to academic and open-source projects, or learning new technologies through certifications and online courses. I believe in continuous improvement and always seek opportunities to grow both technically and personally.</p>
+
+                   
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>
+                            <span>Colombo,Sri Lanka</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-university text-blue-500 mr-2"></i>
+                            <span>General Sir John Kotelawala Defence University (KDU)</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-graduation-cap text-blue-500 mr-2"></i>
+                            <span>Bachelor's in Software Engineering</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-calendar-alt text-blue-500 mr-2"></i>
+                            <span>Graduating 2026</span>
+                        </div>
+                    </div>
+                    <div class="flex space-x-4">
+                        <a href="./file/Thathsarani_Nawodya_Software_Engineer_Intern.pdf"  class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition duration-300 flex items-center">
+                            <i class="fas fa-download mr-2"></i> Download CV
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gray-80 bg-opacity-80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12"><span class="gradient-text">My Skills</span></h2>
+            <div class="mb-12">
+                <h3 class="text-xl font-semibold mb-6"><span class="text-white">Technical Skills</span></h3>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between mb-1">
+  <span class="text-white">React</span>
+  <span class="text-white">90%</span>
+</div>
+
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="skill-bar bg-blue-600 h-2.5 rounded-full" style="width: 90%"></div>
+                         </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="text-white">Java</span>
+                            <span class="text-white">85%</span>
+        
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="skill-bar bg-blue-600 h-2.5 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="text-white">JavaScript</span>
+                               <span class="text-white">80%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="skill-bar bg-blue-600 h-2.5 rounded-full" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="text-white">Python</span>
+                            <span class="text-white">75%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="skill-bar bg-blue-600 h-2.5 rounded-full" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="text-white">C++</span>
+                            <span class="text-white">60%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="skill-bar bg-blue-600 h-2.5 rounded-full" style="width: 60%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-xl font-semibold mb-6">Other Skills</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                    <div class="bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition duration-300">
+                        <div class="text-blue-500 text-2xl mb-2">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4 class="font-medium">Teamwork</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition duration-300">
+                        <div class="text-blue-500 text-2xl mb-2">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h4 class="font-medium">Problem Solving</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition duration-300">
+                        <div class="text-blue-500 text-2xl mb-2">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h4 class="font-medium">Communication</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition duration-300">
+                        <div class="text-blue-500 text-2xl mb-2">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <h4 class="font-medium">Project Management</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition duration-300">
+                        <div class="text-blue-500 text-2xl mb-2">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h4 class="font-medium">Time Management</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition duration-300">
+                        <div class="text-blue-500 text-2xl mb-2">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4 class="font-medium">Critical Thinking</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-white bg-opacity-90">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12"><span class="gradient-text">My Projects</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 project-card">
+                    <div class="relative h-48">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjBWDJHtcKf5fBl6dGJ46HehDl5ld0X_2Eyw&s.png" alt="Dashboard interface of TaskFlow project with analytics charts and task list" class="w-full h-full object-cover" onerror="this.parentElement.style.background='#f3f4f6'; this.remove()">
+                        <div class="absolute inset-0 bg-blue-800 bg-opacity-90 flex items-center justify-center opacity-0 project-overlay transition duration-300 transform translate-y-4">
+                            <a href="#" class="text-white text-lg font-medium border-2 border-white px-4 py-2 rounded hover:bg-white hover:text-blue-800 transition duration-300">View Details</a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">E-Prescription System</h3>
+                        <p class="text-gray-600 mb-4">An E-Prescription System digitally generates and manages medical prescriptions, improving accuracy, reducing errors, and streamlining communication between doctors, patients, and pharmacies.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">React</span>
+                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">Node.js</span>
+                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">MongoDB</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 project-card">
+                    <div class="relative h-48">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3ce489c1-83f1-4a4b-baff-929806e05771.png" alt="Machine learning model visualization showing neural network architecture" class="w-full h-full object-cover" onerror="this.parentElement.style.background='#f3f4f6'; this.remove()">
+                        <div class="absolute inset-0 bg-blue-800 bg-opacity-90 flex items-center justify-center opacity-0 project-overlay transition duration-300 transform translate-y-4">
+                            <a href="#" class="text-white text-lg font-medium border-2 border-white px-4 py-2 rounded hover:bg-white hover:text-blue-800 transition duration-300">View Details</a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Image Classifier</h3>
+                        <p class="text-gray-600 mb-4">A convolutional neural network for image classification using TensorFlow and Keras.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">Python</span>
+                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">TensorFlow</span>
+                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">Keras</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 project-card">
+                    <div class="relative h-48">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbzyLL93vKiooipH1XV6cUJmy5zMek37DEag&s.png" alt="Chat application interface with conversation bubbles and user avatars" class="w-full h-full object-cover" onerror="this.parentElement.style.background='#f3f4f6'; this.remove()">
+                        <div class="absolute inset-0 bg-blue-800 bg-opacity-90 flex items-center justify-center opacity-0 project-overlay transition duration-300 transform translate-y-4">
+                            <a href="#" class="text-white text-lg font-medium border-2 border-white px-4 py-2 rounded hover:bg-white hover:text-blue-800 transition duration-300">View Details</a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Oily Face Detection</h3>
+                        <p class="text-gray-600 mb-4">Oily face detection uses image processing or AI to identify excess oil on facial skin, helping in skincare analysis and personalized treatment recommendations.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">Python</span>
+                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">Tebsorflow</span>
+                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">Opencv</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition duration-300">View All Projects</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50 bg-opacity-70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12"><span class="gradient-text">Get In Touch</span></h2>
+            <div class="flex flex-col md:flex-row gap-12">
+                <div class="md:w-1/2">
+                    <h3 class="text-xl font-semibold mb-6">Contact Information</h3>
+                    <p class="text-gray-600 mb-8">
+                        Feel free to reach out to me for any questions, collaborations, or just to say hello. I'll try my best to get back to you as soon as possible.
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-envelope text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Email</h4>
+                                <a href="mailto:john.doe@example.com" class="text-blue-600 hover:underline">thathsaraninawodya04@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-phone-alt text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Phone</h4>
+                                <a href="tel:+11234567890" class="text-blue-600 hover:underline">+94 702299553</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-map-marker-alt text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Location</h4>
+                                <p class="text-gray-600">5/A,Mandaduwa,Weeraketiya</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <h4 class="font-medium mb-4">Follow Me</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="bg-blue-100 text-blue-600 hover:bg-blue-200 p-3 rounded-full transition duration-300">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="bg-blue-100 text-blue-600 hover:bg-blue-200 p-3 rounded-full transition duration-300">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="bg-blue-100 text-blue-600 hover:bg-blue-200 p-3 rounded-full transition duration-300">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <form class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Your Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-300" placeholder="Enter your name">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-300" placeholder="Enter your email">
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-gray-700 mb-1">Subject</label>
+                            <input type="text" id="subject" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-300" placeholder="What's this about?">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Your Message</label>
+                            <textarea id="message" rows="6" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-300" placeholder="Write your message here"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition duration-300">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 bg-opacity-95 text-white py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <a href="#" class="text-xl font-bold gradient-text">TN</a>
+                </div>
+                <div class="text-center md:text-right">
+                    <p class="text-gray-400">© 2025 Thathsarani Nawodya. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Animate skill bars when they come into view
+        const skillBars = document.querySelectorAll('.skill-bar');
+        const skillsSection = document.getElementById('skills');
+        
+        const animateSkillBars = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    skillBars.forEach(bar => {
+                        bar.style.width = bar.getAttribute('data-width');
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        };
+        
+        const observer = new IntersectionObserver(animateSkillBars, {
+            threshold: 0.1
+        });
+        
+        observer.observe(skillsSection);
+        
+        // Add data-width attributes to skill bars
+        document.querySelectorAll('.skill-bar').forEach(bar => {
+            const width = bar.style.width;
+            bar.style.width = '0';
+            bar.setAttribute('data-width', width);
+        });
+    </script>
+</body>
+</html>
+
